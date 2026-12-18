@@ -7,8 +7,15 @@ The line is a fixed constant: no network access, no randomness, so
 every run produces byte-identical output.
 
 Before writing, the program validates the competition gates: a single
-line, 1-200 characters, at most 25 words. After writing, it reads the
-file back and verifies the contents match exactly.
+line, 1-200 characters, at most 25 words, with no leading/trailing
+whitespace and no tab characters (either would silently inflate the
+character count and break byte-identical output). After writing, it
+reads the file back and verifies the contents match exactly.
+
+The joke: a formal resignation register ("I hereby resign, effective
+immediately") played completely straight against an uncleaned litter
+box, with "holding this letter since Wednesday" doing double duty —
+the cat has been holding the letter, in every sense.
 
 Usage:
     python3 main.py                          # writes /output/entry.txt
@@ -28,6 +35,10 @@ ENTRY = (
 def validate(text: str) -> None:
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
+    if "\t" in text:
+        raise ValueError("entry must not contain tab characters")
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     if not 1 <= len(text) <= 200:
         raise ValueError(f"entry length {len(text)} outside 1-200 characters")
     words = len(text.split())

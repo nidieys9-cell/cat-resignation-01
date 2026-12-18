@@ -12,7 +12,9 @@ A house cat formally resigns from the job of living with its owner, in one
 line: 21 words, 133 characters, inside the competition's 25-word /
 200-character gate. `main.py` writes the fixed line to `/output/entry.txt`
 (UTF-8, no trailing newline), validating the single-line, word-count, and
-character-count gates before writing and reading the file back to verify.
+character-count gates — plus rejecting tabs and leading/trailing
+whitespace, which would silently inflate the character count — before
+writing and reading the file back to verify.
 No network access, no randomness — every run is byte-identical.
 
 ## How it was chosen
